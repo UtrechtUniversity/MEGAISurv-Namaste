@@ -53,6 +53,20 @@ If that returns no errors, proceed with running the actual workflow:
 snakemake --profile config
 ```
 
+When a sample fails because it could not download or assemble, use
+the provided helper scripts:
+
+```bash
+bash scripts/exclude_failed_downloads.sh
+# and/or
+python3 scripts/exclude_failed_assemblies.py
+```
+
+Only run this after Snakemake finishes (aborts with an error)!
+Also see [Exceptions](#exceptions-failed-assembly) and
+the [extra functions](extra_functions.md#removing-samples-that-failed-to-download)
+page.
+
 ## 1. Before you start :octicons-info-16:
 
 The Namaste workflow processes long-read metagenomes from the specified
@@ -168,6 +182,9 @@ This script reads the `config/parameters.yaml` file to determine the correct
 input directory. Input reads are moved to a subdirectory `cannot_assemble`.
 It also generates a simple QC report listing which samples did and which
 did not yield a working assembly (fasta) file.
+
+Also see the [extra functions](extra_functions.md#removing-unassembled-samples)
+page for details.
 
 ## 3. Interpreting results :material-magnify:
 

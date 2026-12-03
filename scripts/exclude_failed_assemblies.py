@@ -12,6 +12,18 @@ The script:
 3. Looks up assemblies for these samples
 4. Moves input files to 'cannot_assemble' subdirectory,
     or removes samples from input list
+
+Note:
+Depending on what input is provided to Snakemake, this script:
+- moves the fastq files (in case sequence files are provided)
+- modifies the list of input sample accessions (in case a
+  text file with accession numbers is provided)
+    - the input file itself is first copied, then modified
+    - the (backup) copy gets suffix '_BACKUP' appended to its name
+
+Example use:
+$ python3 scripts/exclude_failed_assemblies.py 2>&1 |\
+    tee log/exclude_failed_assemblies.txt
 """
 
 from pathlib import Path
@@ -154,7 +166,7 @@ def update_accession_list(config_file=str, qc_dict=dict):
 
     # Move the old input list to "backup"
     input_list.rename(
-        input_list.parent / (str(input_list.stem) + "-BACKUP.txt")
+        input_list.parent / (str(input_list.stem) + "_BACKUP")
     )
     # And make the updated list the new 'current'
     updated_list.rename(input_list)
