@@ -89,5 +89,6 @@ rule subsample_large_samples:
         "log/benchmark/subsample_samples/{sample}.txt"
     shell:
         """
-seqkit sample2 -2 -n {params.max_reads} -o {output} --threads {threads} {input}
+seqkit sample2 -2 -n {params.max_reads} -o {output} --threads {threads}\
+ {input} > {log} 2>&1
         """
