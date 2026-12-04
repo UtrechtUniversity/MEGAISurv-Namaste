@@ -71,7 +71,7 @@ else
     mkdir -p ${output_dir}
 
     {
-        sracha get -t 4 --yes --no-progress --output-dir ${output_dir} ${run_accessions[@]} && {
+        sracha get -t ${threads} --yes --no-progress --output-dir ${output_dir} ${run_accessions[@]} && {
             if (( ${#run_accessions[@]} > 1 ))
             then
                 # If there are multiple runs per sample, concatenate to one file
